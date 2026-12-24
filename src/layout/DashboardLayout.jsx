@@ -26,11 +26,13 @@ export default function DashboardLayout() {
   const [collapsed, setCollapsed] = useState(false)
 
   // Small wrapper so pages don't have to know which account is selected.
-  const api = useMemo(() => ({
-    get: (path) => client.get(withAccount(path, account)),
-    patch: (path, body) => client.patch(path, body),
-  }), [account])
-
+  const api = useMemo(() => {
+    return {
+      get: (path) => client.get(withAccount(path, account)),
+      patch: (path, body) => client.patch(path, body),
+    }
+  }, [account])
+  
   useEffect(() => {
     let cancelled = false
     api.get('/api/me').then((user) => {
